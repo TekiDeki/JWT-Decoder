@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JWT Decoder</title>
-<meta name="description" content="JWT Decoder 2026. Decodează și inspectează JSON Web Tokens local, fără upload. Single-file, offline, fără server.">
+<meta name="description" content="JWT Decoder 2026. Decode and inspect JSON Web Tokens locally, without upload. Single-file, offline, no server.">
 <meta name="theme-color" content="#0f172a">
 <style>
   * { box-sizing: border-box; }
@@ -53,9 +53,6 @@
   .badge-ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.3); }
   .badge-bad { background: rgba(239, 68, 68, 0.15); color: var(--bad); border: 1px solid rgba(239, 68, 68, 0.3); }
   .hidden { display: none !important; }
-  .lang-bar { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
-  .lang-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.3rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
-  .lang-btn.active { border-color: var(--accent); color: var(--accent); }
   #status { margin-top: 0.75rem; font-size: 0.85rem; min-height: 1.2rem; }
   footer {
     background: var(--panel);
@@ -71,27 +68,20 @@
 <body>
 <header>
   <h1>JWT Decoder</h1>
-  <span class="tag">Single-file · Offline · Fără server</span>
+  <span class="tag">Single-file · Offline · No server</span>
 </header>
 
 <main>
-  <div class="lang-bar">
-    <button class="lang-btn active" data-lang="ro">RO</button>
-    <button class="lang-btn" data-lang="en">EN</button>
-    <button class="lang-btn" data-lang="sr-latn">SR</button>
-    <button class="lang-btn" data-lang="sr-cyr">Ср</button>
-  </div>
-
   <div class="grid">
     <div class="card">
-      <h2><span>Intrare</span></h2>
+      <h2><span>Input</span></h2>
       <div class="input-group">
-        <label>Token JWT</label>
+        <label>JWT Token</label>
         <textarea id="token" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...."></textarea>
       </div>
       <div class="row" style="margin-top: 1rem;">
-        <button id="btn-decode" disabled>Decodează</button>
-        <button class="button secondary" id="btn-clear">Șterge</button>
+        <button id="btn-decode" disabled>Decode</button>
+        <button class="secondary" id="btn-clear">Clear</button>
       </div>
       <div id="status"></div>
     </div>
@@ -107,71 +97,26 @@
     </div>
 
     <div class="card" style="grid-column: 1 / -1;">
-      <h2><span>Semnătură</span></h2>
-      <pre id="signature-output">—</pre>
+      <h2><span>Signature</span></h2>
+      <pre id="signature-output">-</pre>
       <div class="result-card">
-        <div class="label">Structură</div>
-        <div class="value" id="structure-value">—</div>
+        <div class="label">Structure</div>
+        <div class="value" id="structure-value">-</div>
       </div>
     </div>
   </div>
 </main>
 
 <footer>
-  JWT Decoder &nbsp;·&nbsp; Single-file HTML/JS, fără dependențe, fără server, fără telemetrie, fără cookie-uri &nbsp;·&nbsp;
+  JWT Decoder &nbsp;·&nbsp; Single-file HTML/JS, no dependencies, no server, no telemetry, no cookies &nbsp;·&nbsp;
   <a href="https://paypal.me/TekiDeki" style="color: var(--accent);">paypal.me/TekiDeki</a>
-  <div class="disclaimer">JWT-ul nu este trimis niciunde — totul se decodază local în browser. Verifică semnătura cu emisorul tokenului înainte de orice utilizare în producție.</div>
+  <div class="disclaimer">The JWT is not sent anywhere — everything is decoded locally in the browser. Verify the signature with the token issuer before any production use.</div>
 </footer>
 
 <script>
-const F = {
-  ro: {
-    enter: 'Intrare', header: 'Antet (Header)', payload: 'Payload', signature: 'Semnătură',
-    token: 'Token JWT', decode: 'Decodează', clear: 'Șterge',
-    structure: 'Structură', partsOk: '3 părți (header.payload.signature)',
-    partsBad: 'Structură nevalidă',
-    invalidJson: 'Conținut nevalid JSON',
-    invalidBase64: 'Conținut nevalid Base64Url',
-    noToken: 'Introdu un token JWT',
-    disclaimer: 'JWT-ul nu este trimis niciunde — totul se decodază local în browser.'
-  },
-  en: {
-    enter: 'Input', header: 'Header', payload: 'Payload', signature: 'Signature',
-    token: 'JWT Token', decode: 'Decode', clear: 'Clear',
-    structure: 'Structure', partsOk: '3 parts (header.payload.signature)',
-    partsBad: 'Invalid structure',
-    invalidJson: 'Invalid JSON content',
-    invalidBase64: 'Invalid Base64Url content',
-    noToken: 'Enter a JWT token',
-    disclaimer: 'JWT is not sent anywhere — everything is decoded locally in the browser.'
-  },
-  'sr-latn': {
-    enter: 'Ulaz', header: 'Zaglavlje', payload: 'Teret', signature: 'Potpis',
-    token: 'JWT Token', decode: 'Dekodiraj', clear: 'Obriši',
-    structure: 'Struktura', partsOk: '3 dela (zaglavlje.teret.potpis)',
-    partsBad: 'Nevažeća struktura',
-    invalidJson: 'Nevažeći JSON sadržaj',
-    invalidBase64: 'Nevažeći Base64Url sadržaj',
-    noToken: 'Unesite JWT token',
-    disclaimer: 'JWT token se ne šalje nikud — sve se dekodira lokalno u pretraživaču.'
-  },
-  'sr-cyr': {
-    enter: 'Улаз', header: 'Заглавље', payload: 'Терет', signature: 'Потпис',
-    token: 'JWT Токен', decode: 'Декодирај', clear: 'Обриши',
-    structure: 'Структура', partsOk: '3 дела (заглавље.терет.pотпис)',
-    partsBad: 'Неисправна структура',
-    invalidJson: 'Неисправан JSON садржај',
-    invalidBase64: 'Неисправан Base64Url садржај',
-    noToken: 'Унесите JWT токен',
-    disclaimer: 'JWT 토кен се не шиље никад — све се декодира локално у претраживачу.'
-  }
-};
-let LANG = 'ro';
-
 const el = id => document.getElementById(el);
 
 function base64urlDecode(str) {
-  // Add padding if needed
   let s = str.replace(/-/g, '+').replace(/_/g, '/');
   while (s.length % 4) s += '=';
   try {
@@ -213,15 +158,14 @@ function decodeJwt(token) {
 
 function render() {
   const token = el('token').value.trim();
-  const t = F[LANG];
 
   if (!token) {
     el('header-output').textContent = '{ }';
     el('payload-output').textContent = '{ }';
-    el('signature-output').textContent = '—';
-    el('structure-value').textContent = '—';
+    el('signature-output').textContent = '-';
+    el('structure-value').textContent = '-';
     el('structure-value').className = 'value';
-    el('status').textContent = t.noToken;
+    el('status').textContent = 'Enter a JWT token';
     return;
   }
 
@@ -230,43 +174,27 @@ function render() {
   if (result.error === 'structure') {
     el('header-output').textContent = '{ }';
     el('payload-output').textContent = '{ }';
-    el('signature-output').textContent = '—';
-    el('structure-value').textContent = t.partsBad;
+    el('signature-output').textContent = '-';
+    el('structure-value').textContent = 'Invalid structure';
     el('structure-value').className = 'value badge-bad';
-    el('status').textContent = t.partsBad;
+    el('status').textContent = 'Invalid structure';
     return;
   }
   if (result.error === 'base64') {
-    el('status').textContent = t.invalidBase64;
+    el('status').textContent = 'Invalid Base64Url content';
     return;
   }
   if (result.error === 'json') {
-    el('status').textContent = t.invalidJson + ' (' + result.part + ')';
+    el('status').textContent = 'Invalid JSON content (' + result.part + ')';
     return;
   }
 
   el('header-output').textContent = JSON.stringify(result.header, null, 2);
   el('payload-output').textContent = JSON.stringify(result.payload, null, 2);
   el('signature-output').textContent = result.signature;
-  el('structure-value').textContent = t.partsOk;
+  el('structure-value').textContent = '3 parts (header.payload.signature)';
   el('structure-value').className = 'value badge-ok';
   el('status').textContent = '';
-}
-
-function setLang(lang) {
-  LANG = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  const t = F[lang];
-  const h2s = document.querySelectorAll('h2 > span:first-child');
-  if (h2s[0]) h2s[0].textContent = t.enter;
-  if (h2s[1]) h2s[1].textContent = t.header;
-  if (h2s[2]) h2s[2].textContent = t.payload;
-  if (h2s[3]) h2s[3].textContent = t.signature;
-  el('token').placeholder = t.token.replace(' JWT', '');
-  el('btn-decode').textContent = t.decode;
-  el('btn-clear').textContent = t.clear;
-  document.getElementById('structure-value').previousElementSibling.textContent = t.structure;
-  render();
 }
 
 el('token').addEventListener('input', render);
@@ -275,12 +203,8 @@ el('btn-clear').addEventListener('click', () => {
   el('token').value = '';
   render();
 });
-document.querySelectorAll('.lang-btn').forEach(b => {
-  b.addEventListener('click', () => setLang(b.dataset.lang));
-});
 
 // init
-setLang('ro');
 render();
 </script>
 </body>
