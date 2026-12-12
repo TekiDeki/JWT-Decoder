@@ -158,6 +158,7 @@ function decodeJwt(token) {
 
 function render() {
   const token = el('token').value.trim();
+  el('btn-decode').disabled = !token;
 
   if (!token) {
     el('header-output').textContent = '{ }';
