@@ -1,20 +1,28 @@
 # JWT Decoder
 
-Decodează și inspectează JSON Web Tokens local, fără upload. Single-file, offline, fără server.
+Decode and inspect JSON Web Tokens locally, without upload. Single file, offline, no server.
 
-## Utilizare
+## Usage
 
-Deschide `index.html` în orice browser modern. Introdu un token JWT în câmpul de text și apasă "Decodează". Antetul (header), payload-ul și semnătura sunt afișate separate. Nicio dată nu este trimisă pe server.
+Open `index.html` in any modern browser. Paste a JWT token into the text field and press "Decode". The header, payload, and signature are displayed separately. No data is sent to the server.
 
-## Caracteristici
+Or visit the live version: https://tekideki.github.io/JWT-Decoder/
 
-- Decodează antetul (header) și payload-ul din Base64Url
-- Afișează JSON formatat pentru ambele părți
-- Afișează semnătura brută
-- Verifică structura (3 părți separate prin puncte)
-- Funcționează offline, single file
-- Limbi: ro, en, sr-Latn, sr-Cyrl
+Source: https://github.com/TekiDeki/JWT-Decoder
 
-## Licență
+## Features
 
-Apache-2.0
+- Decode header and payload from Base64Url
+- Display formatted JSON for both parts
+- Display raw signature
+- Verify structure (3 parts separated by dots)
+- Works offline, single file
+- Languages: en, ro, sr-Latn, sr-Cyrl
+
+## License
+
+Apache-2.0. See `LICENSE`.
+
+## Sponsor
+
+Support TekiDeki: https://paypal.me/TekiDeki
